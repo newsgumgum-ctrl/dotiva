@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="sr-Latn" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DOTIVA — Mala tačka. Veliki dan.</title>
+<meta name="description" content="DOTIVA kozmetički flasteri: pet rituala za pet trenutaka dana. Jutro, Mir, Noć, Reset i Ciklus. Plaćanje pouzećem, dostava u Srbiji, BiH i Crnoj Gori.">
+<meta name="theme-color" content="#E9E2D6">
+<meta property="og:title" content="DOTIVA — Mala tačka. Veliki dan.">
+<meta property="og:description" content="Pet kozmetičkih flastera za pet trenutaka tvog dana. Bez gutanja, bez vode.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sr_RS">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hero-0.webp" as="image">
+<link rel="preload" href="fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#prodavnica">Preskoči na prodavnicu</a>
+
+<div class="demo-bar" hidden>
+  <span><b>Demo režim.</b> <span class="long">Narudžbine se čuvaju samo u ovom pregledaču.</span></span>
+  <a href="admin/index.html">Admin panel →</a>
+  <button type="button" data-demo-close aria-label="Sakrij">✕</button>
+</div>
+
+<header class="chrome" data-chrome>
+  <a class="wordmark" href="#top" aria-label="DOTIVA, na početak">DOTIVA</a>
+  <nav class="nav" aria-label="Glavni meni">
+    <a href="#rituali" data-jump="jutro">Rituali</a>
+    <a href="#prodavnica">Prodavnica</a>
+    <button type="button" data-quiz>Pronađi svoj ritual</button>
+  </nav>
+  <span class="meta">Besplatna dostava od 4.000 RSD</span>
+  <button type="button" class="cart-btn" data-cart aria-label="Otvori korpu">
+    <span class="cart-label">Korpa</span><b class="cart-count" data-count>0</b>
+  </button>
+</header>
+<div class="loadline" aria-hidden="true"><i></i></div>
+
+<canvas id="photo" class="stage" aria-hidden="true"></canvas>
+<div class="setlight" aria-hidden="true"><i class="win"></i><i class="blinds"></i></div>
+<div class="bokeh" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="main">
+  <!-- PRIČA: jedan dan u pet tačaka -->
+  <section id="top" class="track" aria-label="Jedan dan u pet tačaka">
+    <span id="rituali" class="anchor" aria-hidden="true"></span>
+    <div class="sticky" data-sticky>
+      <article class="cap cap-hero" data-ch="hero">
+        <p class="eyebrow">Wellness rituali na koži</p>
+        <h1 class="display">Mala tačka.<br>Veliki dan.</h1>
+        <p class="cap-copy">Pet kozmetičkih flastera za pet trenutaka tvog dana. Bez gutanja, bez vode. Zalepi i nastavi.</p>
+        <div class="cap-actions">
+          <button type="button" class="btn btn-solid" data-quiz>Pronađi svoj ritual</button>
+          <a class="btn btn-ghost" href="#prodavnica">Kupi odmah</a>
+        </div>
+        <p class="trustline">Plaćanje pouzećem · Dostava 1–2 dana · Srbija, BiH i Crna Gora</p>
+      </article>
+
+      <article class="cap cap-patch" data-ch="patch">
+        <p class="eyebrow">Kako ide ritual</p>
+        <h2 class="display">Bez gutanja.<br>Bez vode.</h2>
+        <ol class="steps">
+          <li><b>01</b><span>Skini zaštitnu foliju.</span></li>
+          <li><b>02</b><span>Zalepi na čistu, suvu kožu.</span></li>
+          <li><b>03</b><span>Nosi do 8 sati. Toliko.</span></li>
+        </ol>
+      </article>
+
+      <div data-product-caps></div>
+
+      <article class="cap cap-outro" data-ch="outro">
+        <p class="eyebrow">Pet tačaka · jedan dan</p>
+        <h2 class="display">Izaberi<br>svoju tačku.</h2>
+        <div class="cap-actions">
+          <a class="btn btn-solid" href="#setovi">Složi set i uštedi do 20%</a>
+          <button type="button" class="btn btn-ghost" data-add="probni">Probni set · <span data-price="probni"></span></button>
+        </div>
+      </article>
+
+      <div class="rail" aria-hidden="true">
+        <span class="rail-top">Jutro</span>
+        <span class="rail-line"><i data-rail-fill></i></span>
+        <span class="rail-bottom">Noć</span>
+      </div>
+      <div class="clock" aria-hidden="true"><span class="clock-label" data-clock-label>Učitavam dan</span><b data-clock>05:12</b></div>
+      <nav class="chapter-nav" aria-label="Rituali u priči" data-chapter-nav></nav>
+      <button type="button" class="view-reset" data-view-reset hidden>↺ Vrati pogled</button>
+      <p class="scroll-hint" data-scroll-hint><span></span>Skroluj kroz dan</p>
+    </div>
+  </section>
+
+  <!-- PRODAVNICA -->
+  <section id="prodavnica" class="shop">
+    <header class="sec-head">
+      <p class="eyebrow">Prodavnica</p>
+      <h2 class="h2">Izaberi svoj ritual</h2>
+      <p class="lead">Svaka kesica ima 30 flastera, za 30 dana. Uzmi dve ili više, popust se računa sam.</p>
+      <ul class="tier-strip" aria-label="Popusti">
+        <li><b>1</b> kesica</li><li><b>2</b> kesice <em>−10%</em></li><li><b>3</b> kesice <em>−15%</em></li><li><b>5</b> kesica <em>−20%</em></li>
+      </ul>
+    </header>
+
+    <div class="quiz-cta">
+      <div class="qc-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div><b>Ne znaš odakle da kreneš?</b><span>Tri pitanja, dvadeset sekundi, i znaš koji ritual je tvoj.</span></div>
+      <button type="button" class="btn btn-solid" data-quiz>Pronađi svoj ritual</button>
+    </div>
+
+    <ol class="product-list" data-product-list></ol>
+
+    <div class="trial" data-trial></div>
+  </section>
+
+  <section id="setovi" class="sets">
+    <header class="sec-head">
+      <p class="eyebrow">Setovi</p>
+      <h2 class="h2">Više tačaka, manja cena</h2>
+      <p class="lead">Popularne kombinacije sa već uračunatim popustom. Ili složi svoj set u korpi.</p>
+    </header>
+    <div class="set-grid" data-sets></div>
+  </section>
+
+  <section class="promise" aria-label="Kupovina bez brige">
+    <ul>
+      <li><i style="--c:#FFD43B"></i><b>Plaćaš kad stigne</b><span>Pouzećem, gotovinom kuriru.</span></li>
+      <li><i style="--c:#B8A7F2"></i><b>Besplatna dostava</b><span>Za porudžbine od 4.000 RSD.</span></li>
+      <li><i style="--c:#C6E85A"></i><b>14 dana za odustanak</b><span>Neotvoreno vraćaš bez objašnjenja.</span></li>
+      <li><i style="--c:#B8327F"></i><b>Ceo sastav na kesici</b><span>Bez sitnih slova i tajnih formula.</span></li>
+    </ul>
+  </section>
+
+  <section class="honest">
+    <div class="honest-inner">
+      <p class="eyebrow">Iskreno o flasterima</p>
+      <h2 class="h2">Ritual, ne čudo.</h2>
+      <p>Dotiva su kozmetički flasteri. Ne leče, ne zamenjuju lek i ne obećavamo ti da ćeš preko noći biti druga osoba. Obećavamo nešto jednostavnije: mali, prijatan ritual koji te podseti da odvojiš trenutak za sebe. Ujutru, usred dana, uveče, posle slavlja ili u tvojim danima.</p>
+      <p>Na svakoj kesici je ceo sastav, sa količinom po flasteru. Ako imaš osetljivu kožu, probaj prvo na maloj površini.</p>
+    </div>
+  </section>
+
+  <section class="faq" id="pitanja">
+    <header class="sec-head"><p class="eyebrow">Pitanja</p><h2 class="h2">Pre nego što poručiš</h2></header>
+    <div class="faq-list" data-faq></div>
+  </section>
+
+  <section class="closing">
+    <p class="eyebrow">Prva tačka te čeka</p>
+    <h2 class="display">Tvoj dan.<br>Tvoj ritual.</h2>
+    <p>Poruči danas, plati kuriru kad stigne. Ako ne znaš šta da izabereš, kreni od probnog seta sa svih pet rituala.</p>
+    <div class="cap-actions center">
+      <a class="btn btn-solid" href="#prodavnica">Kreni u kupovinu</a>
+      <button type="button" class="btn btn-ghost" data-add="probni">Probni set · <span data-price="probni"></span></button>
+    </div>
+  </section>
+
+  <footer class="footer" data-footer></footer>
+</main>
+
+<!-- KORPA -->
+<div class="scrim" data-scrim hidden></div>
+<aside class="drawer" data-drawer aria-hidden="true" aria-label="Korpa" role="dialog">
+  <header class="drawer-head">
+    <h2>Korpa <span data-count-text></span></h2>
+    <button type="button" class="icon-btn" data-close aria-label="Zatvori korpu">✕</button>
+  </header>
+  <div class="drawer-body" data-cart-body></div>
+  <footer class="drawer-foot" data-cart-foot></footer>
+</aside>
+
+<!-- DETALJI PROIZVODA -->
+<div class="modal" data-product-modal role="dialog" aria-modal="true" aria-hidden="true" aria-label="Detalji proizvoda">
+  <div class="modal-card pm">
+    <button type="button" class="icon-btn modal-x" data-close aria-label="Zatvori">✕</button>
+    <div class="pm-view" data-pm-view>
+      <div class="pm-toggle" role="group" aria-label="Prikaz"><button type="button" class="on" data-pm-mode="pouch">Kesica</button><button type="button" data-pm-mode="patch">Flaster</button></div>
+      <button type="button" class="pm-reset" data-pm-reset>↺ Vrati pogled</button>
+      <p class="pm-hint">Prevuci da okreneš</p>
+    </div>
+    <div class="pm-info" data-pm-info></div>
+  </div>
+</div>
+
+<!-- KVIZ -->
+<div class="modal" data-quiz-modal role="dialog" aria-modal="true" aria-hidden="true" aria-label="Pronađi svoj ritual">
+  <div class="modal-card quiz" data-quiz-body></div>
+</div>
+
+<!-- KASA -->
+<div class="page" data-checkout aria-hidden="true" role="dialog" aria-label="Plaćanje"></div>
+<!-- HVALA -->
+<div class="page" data-thanks aria-hidden="true" role="dialog" aria-label="Narudžbina primljena"></div>
+<!-- PRAVNE STRANE -->
+<div class="page" data-legal aria-hidden="true" role="dialog" aria-label="Informacije"></div>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<noscript><p class="noscript">Za kupovinu je potreban JavaScript. Piši nam na kontakt@dotiva.rs i poručićemo za tebe.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

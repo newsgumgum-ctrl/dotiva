@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DOTIVA · Admin</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="login" data-login hidden>
+  <form class="login-card" data-login-form>
+    <span class="wm">DOTIVA</span>
+    <h1>Admin panel</h1>
+    <p class="muted">Narudžbine, statusi i izvoz za kurira.</p>
+    <label class="fld"><span>Lozinka</span><input type="password" name="password" autocomplete="current-password" required autofocus></label>
+    <p class="err" data-login-err hidden></p>
+    <button class="btn solid" type="submit">Prijavi se</button>
+    <p class="hint" data-demo-hint hidden>Demo režim: lozinka je <b>dotiva2026</b>. Narudžbine su samo u ovom pregledaču.</p>
+  </form>
+</div>
+
+<div class="app" data-app hidden>
+  <header class="top">
+    <span class="wm">DOTIVA <em>admin</em></span>
+    <span class="mode" data-mode></span>
+    <span class="grow"></span>
+    <span class="muted small" data-updated></span>
+    <button class="btn" data-refresh title="Osveži (R)">↻ Osveži</button>
+    <button class="btn" data-export>⇩ CSV za kurira</button>
+    <a class="btn" href="../index.html" target="_blank" rel="noopener">Sajt ↗</a>
+    <button class="btn ghost" data-logout>Odjava</button>
+  </header>
+
+  <section class="kpis" data-kpis></section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <input class="search" type="search" placeholder="Pretraga: broj, ime, telefon, email, mesto…" data-search>
+      <select data-range><option value="all">Sve vreme</option><option value="1">Danas</option><option value="7">7 dana</option><option value="30">30 dana</option></select>
+      <select data-country><option value="">Sve zemlje</option><option value="RS">Srbija</option><option value="BA">BiH</option><option value="ME">Crna Gora</option></select>
+    </div>
+    <div class="chips" data-status-chips></div>
+    <div class="table-wrap">
+      <table class="orders">
+        <thead><tr><th>Broj</th><th>Vreme</th><th>Kupac</th><th>Telefon</th><th>Stavke</th><th class="r">Ukupno</th><th>Status</th></tr></thead>
+        <tbody data-rows></tbody>
+      </table>
+      <div class="empty" data-empty hidden>
+        <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+        <h2>Još nema narudžbina</h2>
+        <p class="muted">Kada kupac poruči na sajtu, narudžbina se pojavljuje ovde. Panel se sam osvežava na 30 sekundi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel two">
+    <div><h3>Prodaja po ritualu</h3><div data-by-product></div></div>
+    <div><h3>Za podsetnik (isporučeno pre 25–35 dana)</h3><div data-reminders></div></div>
+  </section>
+</div>
+
+<aside class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer-in" data-detail></div>
+</aside>
+<div class="scrim" data-scrim hidden></div>
+<div class="toast" data-toast></div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>

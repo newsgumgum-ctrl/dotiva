@@ -1,0 +1,9 @@
+{
+  "name": "dotiva-shop",
+  "private": true,
+  "type": "module",
+  "description": "DOTIVA — 3D web prodavnica sa admin panelom (Netlify)",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

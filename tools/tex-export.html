@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../css/site.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.min.js" } }</script></head><body>
+<script type="module">
+import { PRODUCTS, TRIAL } from './js/shop-data.js';
+import { frontCanvas, backCanvas, linerCanvas, drawWordmark } from './js/pouch.js';
+await Promise.all(['600 64px Barlow','500 30px Barlow','700 64px Unbounded','400 20px "Source Sans 3"','600 20px "Source Sans 3"','700 20px "Source Sans 3"'].map(f=>document.fonts.load(f,'DOTIVAčćžšđ')));
+const out = {};
+for (const p of [...PRODUCTS, TRIAL]) {
+  out['front_'+p.id] = frontCanvas(p, 2, 3000).toDataURL('image/png');
+  out['back_'+p.id] = backCanvas(p.kind==='trial'?{...p,color:'#FFD43B',name:'Upoznaj Dotivu'}:p, 2, 3000).toDataURL('image/png');
+}
+const liners = { jutro: 'Ti to možeš', mir: 'Diši', noc: 'Laku noć', reset: 'Dobro jutro', ciklus: 'Polako' };
+for (const p of PRODUCTS) out['liner_'+p.id] = linerCanvas(liners[p.id], p.color, 2).toDataURL('image/png');
+// otisak na flasteru (logo na tkanini)
+const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d');
+x.fillStyle = '#000'; x.fillRect(0,0,1024,1024);
+x.strokeStyle = 'rgba(255,255,255,0.5)'; x.lineWidth = 5; x.beginPath(); x.arc(512,512,470,0,Math.PI*2); x.stroke();
+drawWordmark(x, 512, 535, 74, null, '#fff', 'center');
+out['patchprint'] = c.toDataURL('image/png');
+window.__TEX = out; document.title = 'done';
+</script></body></html>
